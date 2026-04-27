@@ -1,8 +1,10 @@
-class netplan (
+class netplan_static (
   String $interface,
   String $address,
-  String $gateway,
-  Array[String] $dns_servers = ['192.168.0.150', '8.8.8.8'],
+
+  String $gateway = '192.168.0.1',
+  Array[String] $dns_servers = ['192.168.0.1', '1.1.1.1'],
+
   String $filename = '/etc/netplan/99-puppet-static.yaml',
 ) {
 
