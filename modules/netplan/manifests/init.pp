@@ -1,7 +1,6 @@
 class netplan_static (
-  String $interface,
+  String $interface => 'enp1s0',
   String $address,
-
   String $gateway = '192.168.0.1',
   Array[String] $dns_servers = ['192.168.0.1', '1.1.1.1'],
 
