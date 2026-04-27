@@ -1,0 +1,36 @@
+options {
+    directory "/var/cache/bind";
+
+    recursion yes;
+
+    listen-on port 53 {
+<% $listen_on.each |$addr| { -%>
+        <%= $addr %>;
+<% } -%>
+    };
+
+    listen-on-v6 { none; };
+
+    allow-query {
+<% $allow_clients.each |$client| { -%>
+        <%= $client %>;
+<% } -%>
+    };
+
+    allow-recursion {
+<% $allow_clients.each |$client| { -%>
+        <%= $client %>;
+<% } -%>
+    };
+
+<% if $forwarders.size > 0 { -%>
+    forwarders {
+<% $forwarders.each |$forwarder| { -%>
+        <%= $forwarder %>;
+<% } -%>
+    };
+<% } -%>
+
+    dnssec-validation auto;
+    auth-nxdomain no;
+};
