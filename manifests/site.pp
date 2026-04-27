@@ -1,8 +1,7 @@
 node 'puppet.local' {
   include common
-  include role_gitlab
   class { 'netplan':
-    address   => '192.168.0.160/24',
+    address   => '192.168.0.146/24',
   }
 }
 
