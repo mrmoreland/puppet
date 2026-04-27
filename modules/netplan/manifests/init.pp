@@ -1,4 +1,4 @@
-class netplan_static (
+class netplan (
   String $interface = 'enp1s0',
   String $address,
   String $gateway = '192.168.0.1',
@@ -12,7 +12,7 @@ class netplan_static (
     owner   => 'root',
     group   => 'root',
     mode    => '0644',
-    content => epp('netplan_static/netplan_static.epp', {
+    content => epp('netplan/netplan.epp', {
       'interface'   => $interface,
       'address'     => $address,
       'gateway'     => $gateway,
