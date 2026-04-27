@@ -54,14 +54,14 @@ class role_dns (
         'zone_name' => $zone_name,
         'zone'      => $zone,
       }),
-      validate_cmd => "/usr/sbin/named-checkzone ${zone_name} %",
+      validate_cmd => "/usr/bin/named-checkzone ${zone_name} %",
       require      => File['/etc/bind/zones'],
       tag          => 'bind9_zone_file',
     }
   }
 
   exec { 'bind9-checkconf':
-    command     => '/usr/sbin/named-checkconf -z /etc/bind/named.conf',
+    command     => '/usr/bin/named-checkconf -z /etc/bind/named.conf',
     refreshonly => true,
     require     => [
       Package['bind9'],
