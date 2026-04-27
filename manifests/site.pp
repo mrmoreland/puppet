@@ -1,12 +1,12 @@
-node 'testvm.local', 'testvm2.local' {
+node 'dns.local' {
   include common
+  include role_dns
 }
 
 node 'gitlab.local', 'gitlab' {
   include common
   include role_gitlab
 }
-
 
 node default {
   include common
