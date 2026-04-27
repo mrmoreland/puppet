@@ -14,9 +14,10 @@ role_dns::forwarders:
 role_dns::zones:
   local:
     ttl: 3600
-    serial: 2026042701
+    serial: 2026042702
     ns: dns.local.
     admin: hostmaster.local.
     records:
       - "@    IN NS  dns.local."
       - "dns  IN A   192.168.0.149"
+      - "opencti  IN A   192.168.0.150"      
