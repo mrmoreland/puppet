@@ -14,12 +14,12 @@ role_dns::forwarders:
 role_dns::zones:
   local:
     ttl: 3600
-    serial: 2026042702
+    serial: 2026042704
     ns: dns.local.
     admin: hostmaster.local.
     records:
       - "@    IN NS  dns.local."
-      - "puppet   IN A   192.168.0.160"
+      - "puppet   IN A   192.168.0.146"
       - "gitlab   IN A   192.168.0.161"      
       - "dns      IN A   192.168.0.162"     
       - "opencti  IN A   192.168.0.163"     
