@@ -28,7 +28,7 @@ class role_dns (
       'allow_clients' => $allow_clients,
       'forwarders'    => $forwarders,
     }),
-    validate_cmd => '/usr/sbin/named-checkconf %',
+    validate_cmd => '/usr/bin/named-checkconf %',
     require      => Package['bind9'],
   }
 
@@ -40,7 +40,7 @@ class role_dns (
     content      => epp('role_dns/named.conf.local.epp', {
       'zones' => $zones,
     }),
-    validate_cmd => '/usr/sbin/named-checkconf %',
+    validate_cmd => '/usr/bin/named-checkconf %',
     require      => Package['bind9'],
   }
 
