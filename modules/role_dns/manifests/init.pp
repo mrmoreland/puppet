@@ -31,7 +31,6 @@ class role_dns (
     }),
     validate_cmd => '/usr/sbin/named-checkconf %',
     require      => Package['bind9'],
-    require      => Package['bind9-utils'],
   }
 
   file { '/etc/bind/named.conf.local':
@@ -44,7 +43,6 @@ class role_dns (
     }),
     validate_cmd => '/usr/sbin/named-checkconf %',
     require      => Package['bind9'],
-    require      => Package['bind9-utils'],
   }
 
   $zones.each |String $zone_name, Hash $zone| {
@@ -68,7 +66,6 @@ class role_dns (
     refreshonly => true,
     require     => [
       Package['bind9'],
-      Package['bind9-utils'],
       File['/etc/bind/named.conf.options'],
       File['/etc/bind/named.conf.local'],
     ],
@@ -79,7 +76,6 @@ class role_dns (
     enable  => true,
     require => [
       Package['bind9'],
-      Package['bind9-utils'],
       File['/etc/bind/named.conf.options'],
       File['/etc/bind/named.conf.local'],
     ],
