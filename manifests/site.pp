@@ -5,7 +5,6 @@ node 'dns.local' {
     address   => '192.168.0.150/24',
   }
 }
-}
 
 node 'gitlab.local', 'gitlab' {
   include common
