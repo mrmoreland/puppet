@@ -1,0 +1,22 @@
+---
+role_dns::listen_on:
+  - 127.0.0.1
+  - 192.168.0.149
+
+role_dns::allow_clients:
+  - localhost
+  - 192.168.0.0/24
+
+role_dns::forwarders:
+  - 1.1.1.1
+  - 9.9.9.9
+
+role_dns::zones:
+  local:
+    ttl: 3600
+    serial: 2026042701
+    ns: dns.local.
+    admin: hostmaster.local.
+    records:
+      - "@    IN NS  dns.local."
+      - "dns  IN A   192.168.0.149"
