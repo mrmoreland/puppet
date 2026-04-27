@@ -1,0 +1,12 @@
+$TTL <%= $zone['ttl'] %>
+@   IN  SOA <%= $zone['ns'] %> <%= $zone['admin'] %> (
+        <%= $zone['serial'] %> ; serial
+        3600       ; refresh
+        1800       ; retry
+        604800     ; expire
+        86400      ; minimum
+)
+
+<% $zone['records'].each |$record| { -%>
+<%= $record %>
+<% } -%>
