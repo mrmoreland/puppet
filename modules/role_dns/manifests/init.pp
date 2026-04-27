@@ -16,7 +16,6 @@ class role_dns (
     group   => 'bind',
     mode    => '0755',
     require => Package['bind9'],
-    require => Package['bind9-utils'],
   }
 
   file { '/etc/bind/named.conf.options':
