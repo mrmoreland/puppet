@@ -1,7 +1,7 @@
 ---
 role_dns::listen_on:
   - 127.0.0.1
-  - 192.168.0.149
+  - 192.168.0.162
 
 role_dns::allow_clients:
   - localhost
@@ -19,5 +19,7 @@ role_dns::zones:
     admin: hostmaster.local.
     records:
       - "@    IN NS  dns.local."
-      - "dns  IN A   192.168.0.149"
-      - "opencti  IN A   192.168.0.150"      
+      - "puppet   IN A   192.168.0.160"
+      - "gitlab   IN A   192.168.0.161"      
+      - "dns      IN A   192.168.0.162"     
+      - "opencti  IN A   192.168.0.163"     
