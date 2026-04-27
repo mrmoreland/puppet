@@ -6,7 +6,7 @@ class role_dns (
   String        $service_name  = 'named',
 ) {
 
-  package { ['bind9', 'dnsutils']:
+  package { ['bind9', 'dnsutils', 'bind9-utils']:
     ensure => installed,
   }
 
