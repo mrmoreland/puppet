@@ -1,0 +1,7 @@
+<% $zones.each |$zone_name, $zone| { -%>
+zone "<%= $zone_name %>" {
+    type master;
+    file "/etc/bind/zones/db.<%= $zone_name %>";
+};
+
+<% } -%>
