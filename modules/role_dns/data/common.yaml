@@ -12,13 +12,13 @@ role_dns::forwarders:
   - 9.9.9.9
 
 role_dns::zones:
-  local:
+  lab:
     ttl: 3600
-    serial: 2026042710
-    ns: dns.local.
-    admin: hostmaster.local.
+    serial: 2026042801
+    ns: dns.lab.
+    admin: hostmaster.lab.
     records:
-      - "@        IN NS  dns.local."
+      - "@        IN NS  dns.lab."
       - "puppet   IN A   192.168.0.146"
       - "gitlab   IN A   192.168.0.161"      
       - "dns      IN A   192.168.0.162"     
