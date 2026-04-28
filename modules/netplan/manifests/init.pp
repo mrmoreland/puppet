@@ -3,7 +3,7 @@ class netplan (
   String $address,
   String $gateway = '192.168.0.1',
   Array[String] $dns_servers = ['192.168.0.162', '1.1.1.1'],
-  Array[String] $dns_domains = ['lab'],
+  Array[String] $dns_search = ['lab'],
 
   String $filename = '/etc/netplan/99-puppet-static.yaml',
 ) {
