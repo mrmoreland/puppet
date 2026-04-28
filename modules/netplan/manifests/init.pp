@@ -18,6 +18,7 @@ class netplan (
       'address'     => $address,
       'gateway'     => $gateway,
       'dns_servers' => $dns_servers,
+      'dns_search'  => $dns_search,
     }),
     notify  => Exec['netplan-apply'],
   }
