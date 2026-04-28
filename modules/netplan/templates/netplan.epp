@@ -9,6 +9,10 @@ network:
         - to: default
           via: <%= $gateway %>
       nameservers:
+        search:
+<% $dns_search.each |$domain| { -%>
+          - <%= $domain %>
+<% } -%>      
         addresses:
 <% $dns_servers.each |$dns| { -%>
           - <%= $dns %>
