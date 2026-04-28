@@ -1,11 +1,11 @@
-node 'puppet.local' {
+node 'puppet.ab' {
   include common
   class { 'netplan':
     address   => '192.168.0.146/24',
   }
 }
 
-node 'gitlab.local', 'gitlab' {
+node 'gitlab.lab', 'gitlab' {
   include common
   include role_gitlab
   class { 'netplan':
@@ -13,7 +13,7 @@ node 'gitlab.local', 'gitlab' {
   }
 }
 
-node 'dns.local' {
+node 'dns.lab' {
   include common
   include role_dns
   class { 'netplan':
