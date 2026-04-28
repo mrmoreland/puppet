@@ -1,4 +1,4 @@
-node 'puppet.ab' {
+node 'puppet.lab' {
   include common
   class { 'netplan':
     address   => '192.168.0.146/24',
@@ -18,6 +18,14 @@ node 'dns.lab' {
   include role_dns
   class { 'netplan':
     address   => '192.168.0.162/24',
+  }
+}
+
+node 'docker.lab' {
+  include common
+  include docker
+  class { 'netplan':
+    address   => '192.168.0.164/24',
   }
 }
 
