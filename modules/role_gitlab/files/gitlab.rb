@@ -1,4 +1,4 @@
-external_url 'http://gitlab.local'
+external_url 'http://gitlab.lab'
 
 gitlab_rails['time_zone'] = 'Europe/London'
 
