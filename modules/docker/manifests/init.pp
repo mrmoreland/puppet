@@ -1,6 +1,3 @@
-```puppet
-# Docker installation on Ubuntu with industry best practices
-
 # Install Docker using official repository
 package { 'docker.io':
   ensure => installed,
@@ -96,4 +93,3 @@ file { '/var/run/docker.sock':
   mode   => '0660',
   require => Service['docker'],
 }
-```
