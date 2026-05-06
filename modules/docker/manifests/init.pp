@@ -17,18 +17,6 @@ user { $::username:
   require => Package['docker.io'],
 }
 
-# Configure Docker daemon with security best practices
-file { '/etc/docker/daemon.json':
-  ensure  => file,
-  owner   => 'root',
-  group   => 'root',
-  mode    => '0644',
-  content =>
-'{"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"},"live-restore":true,"userland-proxy":false,"iptables":true,"storage-driver":"ove'{"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"},"live-restore":true,"userland-proxy":false,"iptables":true,"storagedriver":"overlay2","exec-opts":["native.cgroupdriver=cgroupfs"],"data-root":"/var/lib/docker"}',
-  notify  => Service['docker'],
-  require => Package['docker.io'],
-}
-
 # Install Docker Compose (v2)
 package { 'docker-compose':
   ensure => installed,
