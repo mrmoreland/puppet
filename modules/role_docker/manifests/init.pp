@@ -1,4 +1,4 @@
-class docker {
+class role_docker {
 
   package { [
     'docker-ce',
