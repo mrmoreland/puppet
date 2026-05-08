@@ -26,6 +26,7 @@ node 'docker.lab' {
   include caddy
   include role_docker
   include docker_netbox
+  include docker_opencti
   
   caddy::proxy { 'netbox':
     site_name     => 'netbox.lab',
@@ -41,7 +42,6 @@ node 'docker.lab' {
   class { 'netplan':
     address   => '192.168.0.164/24',
   }
-
 }
 
 node default {
