@@ -1,4 +1,4 @@
-class opencti (
+class docker_opencti (
   String  $install_dir         = '/opt/opencti-docker',
   String  $opencti_host        = 'opencti.lab',
   Integer $listen_port         = 8010,
@@ -36,7 +36,7 @@ class opencti (
     owner   => 'root',
     group   => 'root',
     mode    => '0700',
-    content => epp('opencti/generate-env.sh.epp', {
+    content => epp('docker_opencti/generate-env.sh.epp', {
       'install_dir'          => $install_dir,
       'opencti_host'         => $opencti_host,
       'listen_port'          => $listen_port,
