@@ -71,7 +71,7 @@ class docker_opencti (
     owner   => 'root',
     group   => 'root',
     mode    => '0644',
-    content => epp('opencti/opencti-docker.service.epp', {
+    content => epp('docker_opencti/opencti-docker.service.epp', {
       'install_dir' => $install_dir,
     }),
     require => Exec['generate-opencti-env'],
