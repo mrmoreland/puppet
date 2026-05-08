@@ -30,12 +30,12 @@ node 'docker.lab' {
   
   caddy::proxy { 'netbox':
     site_name     => 'netbox.lab',
-    upstream_host => 'netbox.lab',
+    upstream_host => '127.0.0.1',
     upstream_port => 8000,
   }
   caddy::proxy { 'opencti':
     site_name     => 'opencti.lab',
-    upstream_host => 'opencti.lab',
+    upstream_host => '127.0.0.1',
     upstream_port => 8010,
   }
 
