@@ -9,7 +9,7 @@ class docker_opencti (
   String  $elastic_memory_size = '4G',
 ) {
 
-  package { ['git', 'openssl']:
+  package { ['openssl']:
     ensure => installed,
   }
   
