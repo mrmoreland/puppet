@@ -1,0 +1,6 @@
+<%- | String $snippet_dir | -%>
+{
+    
+}
+
+import conf.d/*.caddy
