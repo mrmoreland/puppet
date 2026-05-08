@@ -9,12 +9,6 @@ class docker_opencti (
   String  $elastic_memory_size = '4G',
 ) {
 
-  include docker
-
-  package { ['git', 'openssl']:
-    ensure => installed,
-  }
-
   file { $install_dir:
     ensure => directory,
     owner  => 'root',
