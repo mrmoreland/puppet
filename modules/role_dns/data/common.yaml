@@ -14,15 +14,14 @@ role_dns::forwarders:
 role_dns::zones:
   lab:
     ttl: 3600
-    serial: 2026050801
+    serial: 2026050802
     ns: dns.lab.
     admin: hostmaster.lab.
     records:
       - "@        IN NS  dns.lab."
       - "puppet   IN A   192.168.0.146"
       - "gitlab   IN A   192.168.0.161"      
-      - "dns      IN A   192.168.0.162"     
-      - "opencti  IN A   192.168.0.163"    
+      - "dns      IN A   192.168.0.162"       
       - "docker   IN A   192.168.0.164"
       - "netbox   IN A   192.168.0.164"
       - "synology IN A   192.168.0.250"
