@@ -23,11 +23,23 @@ node 'dns.lab' {
 
 node 'docker.lab' {
   include common
+  include caddy
   include role_docker
   include docker_netbox
+  
+  caddy::proxy { 'netbox':
+    site_name     => 'netbox.lab',
+    upstream_host => 'netbox.lab',
+    upstream_port => 8000,
+  }
+
+
   class { 'netplan':
     address   => '192.168.0.164/24',
   }
+
+
+
 }
 
 node default {
