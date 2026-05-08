@@ -20,16 +20,6 @@ class role_docker {
     require => Package['docker.io'],
   }
 
-  package { 'caddy':
-    ensure => installed,
-  }
-
-  service { 'caddy':
-    ensure  => running,
-    enable  => true,
-    require => Package['caddy'],
-  }
-
   service { 'docker':
     ensure  => running,
     enable  => true,
