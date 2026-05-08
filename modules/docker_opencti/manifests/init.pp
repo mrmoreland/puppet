@@ -1,10 +1,10 @@
 class opencti (
   String  $install_dir         = '/opt/opencti-docker',
   String  $opencti_host        = 'opencti.lab',
-  Integer $listen_port         = 8090,
+  Integer $listen_port         = 8010,
   String  $external_scheme     = 'http',
   String  $admin_email         = 'admin@opencti.io',
-  String  $admin_password      = 'ChangeMePlease',
+  String  $admin_password      = 'gobble',
   String  $smtp_hostname       = 'localhost',
   String  $elastic_memory_size = '4G',
 ) {
