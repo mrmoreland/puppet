@@ -1,8 +1,6 @@
 class common {
 
   package { [
-    'curl',
-    'git',
     'wget',
     'nano',
     'qemu-guest-agent'
