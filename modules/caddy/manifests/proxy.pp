@@ -18,6 +18,7 @@ ${site_name}:${listen_port} {
     reverse_proxy ${upstream_host}:${upstream_port}
 }
 EOF
+    ,
     require => Class['caddy'],
     notify  => Service['caddy'],
   }
