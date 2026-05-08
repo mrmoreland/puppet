@@ -33,12 +33,9 @@ node 'docker.lab' {
     upstream_port => 8000,
   }
 
-
   class { 'netplan':
     address   => '192.168.0.164/24',
   }
-
-
 
 }
 
