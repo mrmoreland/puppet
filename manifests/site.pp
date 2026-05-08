@@ -24,6 +24,7 @@ node 'dns.lab' {
 node 'docker.lab' {
   include common
   include docker
+  include netbox
   class { 'netplan':
     address   => '192.168.0.164/24',
   }
