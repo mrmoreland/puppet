@@ -1,6 +1,15 @@
-class docker (
-  
-) {
+class docker {
+
+  package { [
+    'docker-ce',
+    'docker-ce-cli',
+    'containerd.io',
+    'docker-buildx-plugin',
+    'docker-compose-plugin',
+  ]:
+    ensure => purged,
+    before => Package['docker.io'],
+  }
 
   package { 'docker.io':
     ensure => installed,
@@ -23,7 +32,6 @@ class docker (
     group   => 'root',
     mode    => '0644',
     content => @("EOF")
-    
 /var/lib/docker/containers/*/*.log {
     rotate 10
     size 100M
