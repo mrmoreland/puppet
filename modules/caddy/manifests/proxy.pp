@@ -13,13 +13,8 @@ define caddy::proxy (
     owner   => 'root',
     group   => 'root',
     mode    => '0644',
-    content => @("EOF")
-${site_name}:${listen_port} {
-    reverse_proxy ${upstream_host}:${upstream_port}
-}
-EOF
-    ,
-    require => Class['caddy'],
+    content => "${site_name}:${listen_port} {\n    reverse_proxy ${upstream_host}:${upstream_port}\n}\n",
+    require => File[$snippet_dir],
     notify  => Service['caddy'],
   }
 }
