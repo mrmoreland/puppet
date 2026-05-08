@@ -1,4 +1,4 @@
-class netbox (
+class docker_netbox (
   String $install_dir = '/opt/netbox-docker',
   String $listen_port = '8000',
 ) {
