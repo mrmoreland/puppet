@@ -1,0 +1,70 @@
+<%- |
+  String  $install_dir,
+  String  $opencti_host,
+  Integer $listen_port,
+  String  $external_scheme,
+  String  $admin_email,
+  String  $admin_password,
+  String  $smtp_hostname,
+  String  $elastic_memory_size,
+| -%>
+#!/bin/bash
+set -euo pipefail
+
+umask 077
+
+cat > '<%= $install_dir %>/.env' <<EOF
+###########################
+# DEPENDENCIES
+###########################
+
+MINIO_ROOT_USER=$(cat /proc/sys/kernel/random/uuid)
+MINIO_ROOT_PASSWORD=$(cat /proc/sys/kernel/random/uuid)
+RABBITMQ_DEFAULT_USER=opencti
+RABBITMQ_DEFAULT_PASS=$(openssl rand -base64 32)
+SMTP_HOSTNAME=<%= $smtp_hostname %>
+OPENSEARCH_ADMIN_PASSWORD=$(openssl rand -base64 32)
+ELASTIC_MEMORY_SIZE=<%= $elastic_memory_size %>
+
+###########################
+# COMMON
+###########################
+
+XTM_COMPOSER_ID=$(cat /proc/sys/kernel/random/uuid)
+COMPOSE_PROJECT_NAME=opencti
+
+###########################
+# OPENCTI
+###########################
+
+OPENCTI_HOST=<%= $opencti_host %>
+OPENCTI_PORT=<%= $listen_port %>
+OPENCTI_EXTERNAL_SCHEME=<%= $external_scheme %>
+OPENCTI_ADMIN_EMAIL=<%= $admin_email %>
+OPENCTI_ADMIN_PASSWORD=<%= $admin_password %>
+OPENCTI_ADMIN_TOKEN=$(cat /proc/sys/kernel/random/uuid)
+OPENCTI_HEALTHCHECK_ACCESS_KEY=$(cat /proc/sys/kernel/random/uuid)
+OPENCTI_ENCRYPTION_KEY=$(openssl rand -base64 32)
+
+###########################
+# OPENCTI CONNECTORS
+###########################
+
+CONNECTOR_EXPORT_FILE_STIX_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_EXPORT_FILE_CSV_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_EXPORT_FILE_TXT_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_IMPORT_FILE_STIX_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_IMPORT_DOCUMENT_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_IMPORT_FILE_YARA_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_IMPORT_EXTERNAL_REFERENCE_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_ANALYSIS_ID=$(cat /proc/sys/kernel/random/uuid)
+
+###########################
+# OPENCTI DEFAULT DATA
+###########################
+
+CONNECTOR_OPENCTI_ID=$(cat /proc/sys/kernel/random/uuid)
+CONNECTOR_MITRE_ID=$(cat /proc/sys/kernel/random/uuid)
+EOF
+
+chmod 0600 '<%= $install_dir %>/.env'
