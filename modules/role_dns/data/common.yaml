@@ -14,7 +14,7 @@ role_dns::forwarders:
 role_dns::zones:
   lab:
     ttl: 3600
-    serial: 2026042801
+    serial: 2026050801
     ns: dns.lab.
     admin: hostmaster.lab.
     records:
@@ -23,4 +23,7 @@ role_dns::zones:
       - "gitlab   IN A   192.168.0.161"      
       - "dns      IN A   192.168.0.162"     
       - "opencti  IN A   192.168.0.163"    
-      - "synology IN A   192.168.0.250"     
+      - "docker   IN A   192.168.0.164"
+      - "netbox   IN A   192.168.0.164"
+      - "synology IN A   192.168.0.250"
+               
