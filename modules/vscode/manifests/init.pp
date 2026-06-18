@@ -2,7 +2,7 @@ class vscode (
   String $package_name = 'code',
 ) {
 
-  package { ['wget', 'gpg']:
+  package { ['gpg']:
     ensure => installed,
   }
 
@@ -18,7 +18,6 @@ class vscode (
     creates => '/usr/share/keyrings/microsoft.gpg',
     path    => ['/usr/bin', '/bin'],
     require => [
-      Package['wget'],
       Package['gpg'],
       File['/usr/share/keyrings'],
     ],
