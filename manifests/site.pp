@@ -23,6 +23,7 @@ node 'dns.lab' {
 
 node 'devo.lab' {
   include common
+  include gdm3
   class { 'netplan':
     address   => '192.168.0.165/24',
   }
