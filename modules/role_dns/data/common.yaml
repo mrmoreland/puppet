@@ -14,7 +14,7 @@ role_dns::forwarders:
 role_dns::zones:
   lab:
     ttl: 3600
-    serial: 2026050802
+    serial: 2026061801
     ns: dns.lab.
     admin: hostmaster.lab.
     records:
@@ -24,5 +24,6 @@ role_dns::zones:
       - "dns      IN A   192.168.0.162"       
       - "docker   IN A   192.168.0.164"
       - "netbox   IN A   192.168.0.164"
+      - "devo     IN A   192.168.0.165"
       - "synology IN A   192.168.0.250"
                
