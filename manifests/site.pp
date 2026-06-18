@@ -21,6 +21,13 @@ node 'dns.lab' {
   }
 }
 
+node 'devo.lab' {
+  include common
+  class { 'netplan':
+    address   => '192.168.0.165/24',
+  }
+}
+
 node 'docker.lab' {
   include common
   include caddy
